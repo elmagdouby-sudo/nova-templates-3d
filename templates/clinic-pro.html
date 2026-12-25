@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AuraCare 3D — عيادة طب وتجميل الأسنان</title>
+  <style>
+    :root { --bg:#06111a; --card:#0d1e2e; --border:rgba(56,189,248,0.2); --text:#f0f9ff; --muted:#94b4cc; --teal:#14b8a6; --sky:#38bdf8; }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:"Cairo","Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 80% 0%,rgba(20,184,166,.18),transparent 45%),var(--bg);color:var(--text)}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:20;background:rgba(6,17,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 18px;border-radius:10px;border:none;font:700 .88rem inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+    .btn-main{background:linear-gradient(135deg,#14b8a6,#38bdf8);color:#031720}
+    .btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,184,166,.35)}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:54px 0}
+    @media(max-width:860px){.hero{grid-template-columns:1fr}}
+    .hero h1{font-size:clamp(1.9rem,4vw,2.9rem);margin:0 0 12px;line-height:1.25}
+    .hero p{color:var(--muted);line-height:1.7;margin:0 0 22px}
+    .trust{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;color:#7dd3fc}
+    .calc-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+    label{display:block;font-size:.82rem;color:var(--muted);margin:10px 0 5px}
+    select,input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:#071521;color:var(--text);font:inherit}
+    .est-box{margin:16px 0;padding:14px;border-radius:12px;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.4);display:flex;justify-content:space-between;align-items:center}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px 0 60px}
+    @media(max-width:820px){.services{grid-template-columns:1fr}}
+    .svc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;transition:transform .25s ease,border-color .25s}
+    .svc:hover{transform:perspective(700px) rotateX(4deg) translateY(-4px);border-color:var(--teal)}
+    .svc h3{margin:0 0 6px}
+    .svc p{margin:0;color:var(--muted);font-size:.88rem}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <strong style="font-size:1.15rem;color:#2dd4bf;">AuraCare Dental 3D</strong>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span style="font-size:.84rem;color:var(--muted)">تقييم 4.9/5 · أكثر من 2,400 مريض</span>
+        <a class="btn btn-main" href="#book">احجز استشارة الآن</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>ابتسامة صحية ومشرقة بأحدث تقنيات طب الأسنان الرقمي ثلاثي الأبعاد</h1>
+        <p>فحص رقمي ثلاثي الأبعاد بدون ألم، تعقيم بمعايير أوروبية، وخطة علاج واضحة بأسعار شفافة قبل البدء. احسب التكلفة التقديرية واحجز موعدك خلال 30 ثانية.</p>
+        <a class="btn btn-main" href="#book">احسب تكلفة علاجك فوراً</a>
+        <div class="trust"><span>✓ أطباء استشاريون</span><span>✓ أشعة بانوراما 3D</span><span>✓ ضمان حتى 5 سنوات</span></div>
+      </div>
+      <div class="calc-card" id="book">
+        <h2 style="margin:0 0 6px;font-size:1.15rem;">حاسبة التكلفة وحجز الموعد الفوري</h2>
+        <label for="svcSel">اختر الخدمة المطلوبة:</label>
+        <select id="svcSel">
+          <option value="800">فحص شامل + تنظيف وتلميع بالليزر (800 ج.م)</option>
+          <option value="3200">تبييض الأسنان بالليزر Zoom (3,200 ج.م)</option>
+          <option value="4500">فينير تجميلي للسن الواحد (4,500 ج.م)</option>
+          <option value="9500">زراعة أسنان ألماني مع التركيبة (9,500 ج.م)</option>
+          <option value="14000">تقويم أسنان شفاف كامل (14,000 ج.م)</option>
+        </select>
+        <label for="qtySel">عدد الجلسات / الأسنان:</label>
+        <input id="qtySel" type="number" min="1" max="16" value="1" />
+        <label for="daySel">الموعد المفضل:</label>
+        <select id="daySel"><option>اليوم — مساءً (6:00 – 9:00)</option><option>غداً — صباحاً (11:00 – 2:00)</option><option>غداً — مساءً (6:00 – 9:00)</option></select>
+        <div class="est-box">
+          <span>التكلفة التقديرية الشاملة:</span>
+          <strong id="totalPrice" style="font-size:1.3rem;color:#2dd4bf;">800 ج.م</strong>
+        </div>
+        <button class="btn btn-main" id="waBtn" style="width:100%;justify-content:center;" type="button">تأكيد الحجز عبر واتساب</button>
+        <p id="confirmMsg" style="margin:10px 0 0;font-size:.82rem;color:#5eead4;min-height:20px;"></p>
+      </div>
+    </section>
+    <section class="services">
+      <div class="svc"><h3>تبييض الليزر الفوري</h3><p>نتائج أفتح حتى 6 درجات في جلسة واحدة مدتها 45 دقيقة بدون حساسية.</p></div>
+      <div class="svc"><h3>زراعة الأسنان الرقمية</h3><p>تصوير ثلاثي الأبعاد لتحديد الزراعة بدقة ملليمترية وسرعة تعافٍ عالية.</p></div>
+      <div class="svc"><h3>تقويم شفاف غير مرئي</h3><p>قوالب مصممة خصيصاً لأسنانك بالمسح الرقمي ومريحة في الاستخدام اليومي.</p></div>
+    </section>
+  </main>
+  <script>
+    const svc=document.getElementById("svcSel"), qty=document.getElementById("qtySel"), tot=document.getElementById("totalPrice");
+    function upd(){ tot.textContent=(Number(svc.value)*Math.max(1,Number(qty.value))).toLocaleString("en-US")+" ج.م"; }
+    svc.addEventListener("change",upd); qty.addEventListener("input",upd);
+    document.getElementById("waBtn").addEventListener("click",()=>{
+      const txt=`حجز موعد AuraCare: ${svc.options[svc.selectedIndex].text} | العدد: ${qty.value} | الموعد: ${document.getElementById("daySel").value} | التقديري: ${tot.textContent}`;
+      document.getElementById("confirmMsg").textContent="✓ تم تجهيز رسالة الحجز الفوري: "+txt;
+    });
+  </script>
+</body>
+</html>

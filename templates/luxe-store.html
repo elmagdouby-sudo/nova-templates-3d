@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kinetix Air Pro — 3D Direct-Response Storefront</title>
+  <style>
+    :root{--bg:#06070d;--card:#111424;--border:rgba(148,163,184,.18);--text:#f8fafc;--muted:#94a3b8;--accent:#22d3ee;--green:#10b981}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:"Inter","Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 20% 0%,rgba(34,211,238,.14),transparent 42%),var(--bg);color:var(--text)}
+    .bar{background:linear-gradient(90deg,#0891b2,#059669);text-align:center;padding:8px;font-size:.82rem;font-weight:700;color:#021318}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:48px 0}
+    @media(max-width:840px){.hero{grid-template-columns:1fr}}
+    .stage{height:380px;border-radius:24px;background:radial-gradient(circle at 50% 45%,#1b2342,#080b16);border:1px solid var(--border);display:grid;place-items:center;perspective:900px;position:relative;overflow:hidden}
+    .product-3d{width:230px;height:230px;border-radius:36px;display:grid;place-items:center;font-weight:900;font-size:1.3rem;letter-spacing:.04em;color:#fff;box-shadow:0 30px 70px rgba(0,0,0,.6);transition:transform .2s ease,background .35s ease;border:2px solid rgba(255,255,255,.25)}
+    .swatches{display:flex;gap:10px;margin:16px 0}
+    .sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.2s}
+    .sw.active{border-color:#fff;transform:scale(1.12)}
+    .btn{padding:12px 22px;border-radius:12px;border:none;font:700 .95rem inherit;cursor:pointer;transition:.2s}
+    .btn-buy{background:linear-gradient(135deg,#22d3ee,#10b981);color:#03151d;width:100%}
+    .btn-buy:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(34,211,238,.35)}
+    .cart-panel{margin-top:20px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+    .row{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:.9rem}
+    input{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:#070a14;color:#fff;font:inherit}
+  </style>
+</head>
+<body>
+  <div class="bar">FREE EXPRESS SHIPPING · Use Code NOVA15 for 15% OFF · 30-Day Money-Back Guarantee</div>
+  <main class="wrap hero">
+    <div class="stage" id="stage">
+      <div class="product-3d" id="prodBox" style="background:linear-gradient(135deg,#0891b2,#0f172a)">KINETIX PRO<br><span style="font-size:.75rem;opacity:.8">ANC · 48h Battery</span></div>
+    </div>
+    <div>
+      <span style="color:var(--accent);font-weight:700;font-size:.82rem;">★ 4.9/5 (1,840 VERIFIED REVIEWS)</span>
+      <h1 style="margin:8px 0;font-size:2.4rem;">Kinetix Air Pro — Studio Spatial Audio</h1>
+      <p style="color:var(--muted);line-height:1.65;">Adaptive 48dB active noise cancellation, aerospace aluminum frame, and 48-hour battery life. Built for deep work, gaming, and travel.</p>
+      <div style="font-size:1.8rem;font-weight:800;margin:12px 0;">$149 <span style="text-decoration:line-through;color:var(--muted);font-size:1rem;">$219</span></div>
+      <div class="swatches">
+        <button class="sw active" data-name="Obsidian Cyan" data-bg="linear-gradient(135deg,#0891b2,#0f172a)" style="background:#0891b2" aria-label="Obsidian Cyan"></button>
+        <button class="sw" data-name="Emerald Stealth" data-bg="linear-gradient(135deg,#059669,#064e3b)" style="background:#059669" aria-label="Emerald Stealth"></button>
+        <button class="sw" data-name="Solar Copper" data-bg="linear-gradient(135deg,#d97706,#451a03)" style="background:#d97706" aria-label="Solar Copper"></button>
+      </div>
+      <button class="btn btn-buy" id="addBtn" type="button">Add to Bag — Obsidian Cyan ($149)</button>
+      <div class="cart-panel">
+        <div class="row"><strong>Live Cart (<span id="qty">0</span> items)</strong><strong id="sub">$0.00</strong></div>
+        <div style="display:flex;gap:8px;margin:10px 0;">
+          <input id="promo" placeholder="Promo code (try NOVA15)" style="flex:1" />
+          <button class="btn" id="applyPromo" style="background:#1e293b;color:#fff;padding:8px 14px;" type="button">Apply</button>
+        </div>
+        <div class="row" style="color:var(--green)"><span>Discount</span><span id="disc">-$0.00</span></div>
+        <div class="row" style="font-size:1.1rem;font-weight:800;"><span>Total</span><span id="tot">$0.00</span></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const stage=document.getElementById("stage"), box=document.getElementById("prodBox");
+    stage.addEventListener("pointermove",(e)=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;box.style.transform=`rotateY(${x*34}deg) rotateX(${-y*34}deg)`;});
+    stage.addEventListener("pointerleave",()=>{box.style.transform="";});
+    let color="Obsidian Cyan", qty=0, discountRate=0;
+    document.querySelectorAll(".sw").forEach(b=>b.addEventListener("click",()=>{
+      document.querySelectorAll(".sw").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+      color=b.dataset.name; box.style.background=b.dataset.bg;
+      document.getElementById("addBtn").textContent=`Add to Bag — ${color} ($149)`;
+    }));
+    function renderCart(){
+      const sub=qty*149, disc=sub*discountRate, tot=sub-disc;
+      document.getElementById("qty").textContent=qty;
+      document.getElementById("sub").textContent=`$${sub.toFixed(2)}`;
+      document.getElementById("disc").textContent=`-$${disc.toFixed(2)}`;
+      document.getElementById("tot").textContent=`$${tot.toFixed(2)}`;
+    }
+    document.getElementById("addBtn").addEventListener("click",()=>{qty++;renderCart();});
+    document.getElementById("applyPromo").addEventListener("click",()=>{
+      discountRate=document.getElementById("promo").value.trim().toUpperCase()==="NOVA15"?0.15:0;
+      renderCart();
+    });
+  </script>
+</body>
+</html>

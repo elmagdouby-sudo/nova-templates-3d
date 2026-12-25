@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftFix 3D — صيانة منزلية وطوارئ 24 ساعة</title>
+  <style>
+    :root{--bg:#081020;--card:#101c34;--border:rgba(59,130,246,.28);--text:#f1f5f9;--muted:#93c5fd;--blue:#3b82f6;--amber:#f59e0b}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:"Cairo","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+    .sticky{position:sticky;top:0;background:#1d4ed8;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.9rem}
+    .wrap{max-width:1040px;margin:0 auto;padding:38px 20px}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+    @media(max-width:820px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px}
+    label{display:block;font-size:.82rem;color:var(--muted);margin:10px 0 4px}
+    select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--border);background:#070e1d;color:#fff;font:inherit}
+    .btn{width:100%;margin-top:14px;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,#f59e0b,#f97316);color:#1f0d02;font:800 .95rem inherit;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="sticky"><span>SwiftFix 24/7 — فنيون معتمدون يصلونك خلال 45 دقيقة</span><span>اتصال طوارئ: 0100-000-0000</span></div>
+  <main class="wrap grid">
+    <div>
+      <span style="color:var(--amber);font-weight:700;">ضمان 90 يوماً · أسعار ثابتة قبل البدء</span>
+      <h1 style="font-size:2.4rem;margin:10px 0;">خدمات التكييف والسباكة والكهرباء بأسرع استجابة في مدينتك</h1>
+      <p style="color:#cbd5e1;line-height:1.7;">احصل على سعر تقديري فوري في 10 ثوانٍ بدون رسوم خفية، مع فنيين معتمدين ومجهزين بقطع غيار أصلية.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;">احسب عرض السعر الفوري</h2>
+      <label>نوع الخدمة</label>
+      <select id="type"><option value="350">صيانة وتنظيف تكييف (350 ج.م)</option><option value="300">إصلاح سباكة وتسريبات (300 ج.م)</option><option value="400">فحص وإصلاح أعطال كهرباء (400 ج.م)</option></select>
+      <label>درجة الاستعجال</label>
+      <select id="urg"><option value="1">موعد عادي اليوم (بدون رسوم إضافية)</option><option value="1.35">طوارئ فورية خلال 45 دقيقة (+35%)</option></select>
+      <div style="margin-top:16px;padding:14px;border-radius:12px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);display:flex;justify-content:space-between;align-items:center">
+        <span>السعر التقديري:</span><strong id="qPrice" style="font-size:1.35rem;color:var(--amber)">350 ج.م</strong>
+      </div>
+      <button class="btn" id="reqBtn" type="button">اطلب الفني الآن</button>
+      <p id="qMsg" style="margin:10px 0 0;font-size:.82rem;color:#93c5fd;"></p>
+    </div>
+  </main>
+  <script>
+    const t=document.getElementById("type"), u=document.getElementById("urg"), p=document.getElementById("qPrice");
+    const calc=()=>{p.textContent=Math.round(Number(t.value)*Number(u.value))+" ج.م";};
+    t.onchange=calc; u.onchange=calc;
+    document.getElementById("reqBtn").onclick=()=>{document.getElementById("qMsg").textContent="✓ تم تجهيز طلب الصيانة بسعر تقديري "+p.textContent+" — جاهز للإرسال عبر واتساب!";};
+  </script>
+</body>
+</html>
