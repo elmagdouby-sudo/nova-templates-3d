@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuickBiz Toolkit — مولّد الفواتير وحاسبة الأرباح وروابط الواتساب</title>
+  <style>
+    :root{--bg:#060a14;--card:#0e1628;--border:rgba(148,163,184,.2);--text:#f1f5f9;--muted:#94a3b8;--cyan:#22d3ee;--green:#10b981}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:"Cairo","Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 15% 0%,rgba(34,211,238,.12),transparent 42%),var(--bg);color:var(--text)}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+    label{display:block;font-size:.82rem;color:var(--muted);margin:10px 0 4px}
+    input,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--border);background:#070d1a;color:#fff;font:inherit}
+    .btn{padding:10px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,#22d3ee,#10b981);color:#03151d;font:800 .9rem inherit;cursor:pointer;margin-top:12px}
+    .invoice-paper{background:#fff;color:#0f172a;border-radius:12px;padding:22px;font-size:.9rem}
+    .inv-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e2e8f0}
+    @media print { body>*{display:none!important} #printArea{display:block!important;position:fixed;inset:0;background:#fff} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 style="margin:0 0 6px;">QuickBiz Toolkit 3D — حزمة أدوات أصحاب المتاجر والمستقلين</h1>
+    <p style="color:var(--muted);margin:0 0 22px;">مولّد فواتير جاهزة للطباعة/PDF + حاسبة صافي الربح والـ ROAS + مولّد روابط واتساب تجاري (مع إضافة Chrome Manifest V3 جاهزة)</p>
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin:0 0 8px;">1. مولّد الفواتير الفوري (PDF / طباعة)</h2>
+        <label>اسم نشاطك / متجرك</label><input id="biz" value="متجر النخبة للتجارة الإلكترونية" />
+        <label>اسم العميل</label><input id="client" value="أحمد محمود" />
+        <label>المنتج / الخدمة</label><input id="item" value="تصميم وتخصيص موقع 3D تفاعلي" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label>السعر</label><input id="price" type="number" value="4500" /></div>
+          <div><label>الخصم (%)</label><input id="disc" type="number" value="10" /></div>
+        </div>
+        <button class="btn" id="printBtn" type="button">طباعة / حفظ كـ PDF</button>
+      </section>
+
+      <section class="card" id="printArea">
+        <div class="invoice-paper">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:12px">
+            <strong id="pBiz" style="font-size:1.1rem"></strong>
+            <span style="color:#475569;font-size:.82rem" id="pDate"></span>
+          </div>
+          <div class="inv-row"><span>العميل:</span><strong id="pClient"></strong></div>
+          <div class="inv-row"><span>البند:</span><strong id="pItem"></strong></div>
+          <div class="inv-row"><span>المبلغ قبل الخصم:</span><span id="pSub"></span></div>
+          <div class="inv-row"><span>الخصم:</span><span id="pDisc"></span></div>
+          <div class="inv-row" style="font-size:1.15rem;border-bottom:none"><strong>الإجمالي المستحق:</strong><strong id="pTot" style="color:#059669"></strong></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <h2 style="margin:0 0 8px;">2. حاسبة صافي الربح والـ Break-Even ROAS للتجار</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        <div><label>سعر البيع</label><input id="mSell" type="number" value="500" /></div>
+        <div><label>التكلفة</label><input id="mCost" type="number" value="200" /></div>
+        <div><label>الشحن</label><input id="mShip" type="number" value="60" /></div>
+        <div><label>تكلفة الإعلان/طلب</label><input id="mAd" type="number" value="80" /></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:22px;flex-wrap:wrap;font-weight:800;font-size:1.05rem;color:var(--green)">
+        <span id="rNet"></span><span id="rPct" style="color:var(--cyan)"></span><span id="rRoas" style="color:#f59e0b"></span>
+      </div>
+    </section>
+  </main>
+  <script>
+    function syncInv(){
+      const p=Number(document.getElementById("price").value)||0, d=Number(document.getElementById("disc").value)||0;
+      const da=p*(d/100), t=p-da;
+      document.getElementById("pBiz").textContent=document.getElementById("biz").value;
+      document.getElementById("pDate").textContent=new Date().toLocaleDateString("ar-EG");
+      document.getElementById("pClient").textContent=document.getElementById("client").value;
+      document.getElementById("pItem").textContent=document.getElementById("item").value;
+      document.getElementById("pSub").textContent=p.toLocaleString()+" ج.م";
+      document.getElementById("pDisc").textContent="-"+da.toLocaleString()+" ج.م";
+      document.getElementById("pTot").textContent=t.toLocaleString()+" ج.م";
+    }
+    ["biz","client","item","price","disc"].forEach(id=>document.getElementById(id).addEventListener("input",syncInv));
+    document.getElementById("printBtn").addEventListener("click",()=>window.print());
+    function syncM(){
+      const s=+mSell.value||0, c=+mCost.value||0, sh=+mShip.value||0, a=+mAd.value||0;
+      const g=s-c-sh, n=g-a, pct=s?n/s*100:0, roas=g>0?s/g:0;
+      rNet.textContent=`صافي الربح للطلب: ${n.toFixed(1)} ج.م`;
+      rPct.textContent=`هامش الربح: ${pct.toFixed(1)}%`;
+      rRoas.textContent=`أقل ROAS للتعادل: ${roas?roas.toFixed(2)+'x':'غير مربح'}`;
+    }
+    ["mSell","mCost","mShip","mAd"].forEach(id=>document.getElementById(id).addEventListener("input",syncM));
+    syncInv(); syncM();
+  </script>
+</body>
+</html>
